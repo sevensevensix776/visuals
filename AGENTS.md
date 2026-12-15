@@ -24,17 +24,13 @@ Rules:
 - `visuals-image` needs `OPENAI_API_KEY`. If it is missing, tell the person to set it (`export OPENAI_API_KEY=...`). Never put a key in a file in this repo.
 - Nothing posts by itself. Hand the person the PNG.
 
-## Public mirror
+## This repo is public
 
-The public copy lives at https://github.com/sevensevensix776/visuals-public (branch `main`).
+There is one repo: https://github.com/sevensevensix776/visuals, branch `master`, public. Every commit you push is public.
 
-- Each publish adds ONE commit, authored `visuals <noreply@example.com>`. The private history never goes there.
-- `bin/publish-public` exports `HEAD` of this repo, runs a privacy gate, and commits. It fails on any hit.
-- The script itself is not mirrored (it holds the banned-name list).
-- Default is a dry run. Nothing reaches the public repo without `--push`.
-- Commit your work here first: the export is `git archive HEAD`, so uncommitted files are not published.
-
-```
-bin/publish-public "message"          # dry run: gate, commit in a temp clone, print stat
-bin/publish-public "message" --push   # same, then push to visuals-public main
-```
+- Commit as `visuals <noreply@example.com>` (set in this clone's git config). Never a personal email.
+- A private pre-push hook (`.git/hooks/pre-push`, not in the repo) blocks private names, emails, hosts, IPs and font files in every pushed commit. If it fails, fix the commit; never bypass it.
+- The hook cannot see inside images. Look at every new image before you push it.
+- Only `theme/fonts/FjallaOne-Regular.ttf` may be committed. Other fonts are licensed and stay local (gitignored).
+- Drafts that must stay private go in a gitignored folder (for example `image-gen/776-lowfi/`).
+- History before 2026-12-15 is archived privately. Ask the maintainer if you need it.
