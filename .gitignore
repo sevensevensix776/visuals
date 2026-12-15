@@ -28,3 +28,9 @@ page/doc/assets/Switzer-*.ttf
 # House theme seal image, local only
 page/seal.png
 theme/fonts/LICENSE.txt
+# Any font you add stays local: only the OFL Fjalla One is committed.
+theme/fonts/*.ttf
+theme/fonts/*.otf
+theme/fonts/*.woff
+theme/fonts/*.woff2
+!theme/fonts/FjallaOne-Regular.ttf
