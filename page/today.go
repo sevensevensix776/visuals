@@ -64,6 +64,34 @@ func firstSentence(s string) string {
 	return s
 }
 
+var (
+	pickMark = regexp.MustCompile(`(?i)\(?\bpick:`)
+	// what `page check` rejects in a heading: a code span or bare token holding a path, and a "(proof: ...)" tail
+	headingNoise = regexp.MustCompile("(?i)`[^`]*/[^`]*`|(?:~|/(?:Users|private|tmp|var|opt|etc|home|Library|Volumes))/[^\\s)]+|\\((?:proof|verify|evidence)\\s*:[^)]*\\)")
+)
+
+// splitPick splits a Needs line into the ask and my pick: "Ask. Pick: yes" or "Ask (pick: yes, today)."
+func splitPick(n string) (q, pick string) {
+	at := pickMark.FindStringIndex(n)
+	if at == nil {
+		return strings.TrimSpace(n), ""
+	}
+	pick = strings.TrimSpace(n[at[1]:])
+	if n[at[0]] == '(' {
+		pick = strings.TrimSuffix(strings.TrimRight(pick, "."), ")")
+	}
+	return strings.TrimSpace(n[:at[0]]), pick
+}
+
+// headingText is the ask as a decision heading. The full line, commands and paths included, stays under it.
+func headingText(q string) string {
+	h := strings.Join(strings.Fields(headingNoise.ReplaceAllString(q, "")), " ")
+	if h = strings.TrimRight(h, " .:;,"); h == "" {
+		return "An open ask, written out below"
+	}
+	return h
+}
+
 type shotFile struct {
 	mt  time.Time
 	rel string
@@ -113,14 +141,12 @@ func buildToday(text, served string, now time.Time) ([]byte, error) {
 
 	var decisions []map[string]any
 	for _, n := range needs {
-		q, pick, _ := strings.Cut(n, "Pick:")
-		q = strings.TrimSpace(q)
-		pick = strings.TrimSpace(pick)
+		q, pick := splitPick(n)
 		if pick == "" {
 			pick = "your call"
 		}
 		decisions = append(decisions, map[string]any{
-			"title": mdSafe(strings.TrimRight(q, ".")), "pick": mdSafe(pick), "state": "open", "why": []string{mdSafe(q)},
+			"title": mdSafe(headingText(q)), "pick": mdSafe(pick), "state": "open", "why": []string{mdSafe(q)},
 			// The page mirrors the record's line as written; naming the record file gives the evidence rule its real item.
 			"example": []string{"From `personal-ai/" + now.Format("2006-01-02") + ".md`, Needs section."},
 		})

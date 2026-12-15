@@ -71,8 +71,8 @@ func firstLine(s string) string {
 
 const changesCSS = `
 .dchg,.dchgb{box-shadow:inset 3px 0 0 var(--accent,#6b4eff)}
-.dchgchip{font:600 11px/1 var(--font,system-ui,sans-serif);letter-spacing:.04em;text-transform:uppercase;color:var(--accent-ink,var(--accent,#6b4eff));border:1px solid var(--accent,#6b4eff);border-radius:999px;padding:3px 8px;align-self:center}
-.dchgnote{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:0 0 14px;padding:8px 12px;border:1px solid var(--accent,#6b4eff);border-left-width:3px;border-radius:8px;background:var(--soft,transparent);color:var(--fg,inherit);font:14px/1.4 var(--font,system-ui,sans-serif)}
+.dchgchip{font:600 11px/1 var(--font,system-ui,sans-serif);letter-spacing:.04em;text-transform:uppercase;color:var(--accent-ink,var(--accent,#6b4eff));border:1px solid var(--accent,#6b4eff);border-radius:var(--r-card);padding:3px 8px;align-self:center}
+.dchgnote{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:0 0 14px;padding:8px 12px;border:1px solid var(--accent,#6b4eff);border-left-width:3px;border-radius:var(--r-card);background:var(--soft,transparent);color:var(--fg,inherit);font:14px/1.4 var(--font,system-ui,sans-serif)}
 .dchgnote a{color:var(--accent-ink,var(--accent,#6b4eff));font-weight:600}
 @media print{.dchgnote,.dchgchip{display:none}.dchg,.dchgb{box-shadow:none}}
 `

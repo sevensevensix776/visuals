@@ -62,7 +62,7 @@ func InjectLightbox(html []byte) []byte {
 }
 
 const xallCSS = `
-.xall{position:sticky;top:12px;display:block;width:auto;max-width:max-content;margin-left:auto !important;justify-self:end;align-self:flex-end;z-index:5;font:500 13px/1 inherit;font-family:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer;margin:0 0 12px}.xall:hover{border-color:var(--accent)}@media print{.xall{display:none}}
+.xall{position:sticky;top:12px;display:block;width:auto;max-width:max-content;margin-left:auto !important;justify-self:end;align-self:flex-end;z-index:5;font:500 13px/1 inherit;font-family:inherit;padding:8px 14px;border-radius:var(--r-card);border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer;margin:0 0 12px}.xall:hover{border-color:var(--accent)}@media print{.xall{display:none}}
 `
 
 // lightboxCSS uses var(--x,fallback) so it also works on a hand-built page that defines none of the page tokens.
@@ -73,13 +73,13 @@ a:has(>img.lb-able),a:has(>video.lb-able){cursor:zoom-in}
 #lb[hidden],#lb [hidden]{display:none!important}
 #lb .lb-stage{flex:1;min-height:0;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none;padding:12px}
 #lb.vid .lb-stage{touch-action:auto}
-#lb .lb-img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;transform-origin:center center;user-select:none;-webkit-user-drag:none;background:var(--panel,#1c1c24);border-radius:6px;cursor:grab;will-change:transform}
-#lb .lb-vid{max-width:100%;max-height:100%;width:auto;height:auto;display:block;background:#000;border-radius:6px}
+#lb .lb-img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;transform-origin:center center;user-select:none;-webkit-user-drag:none;background:var(--panel,#1c1c24);border-radius:var(--r-card);cursor:grab;will-change:transform}
+#lb .lb-vid{max-width:100%;max-height:100%;width:auto;height:auto;display:block;background:#000;border-radius:var(--r-card)}
 #lb.zoomed .lb-img{cursor:move}
 #lb .lb-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--panel,#1c1c24);border-top:1px solid var(--line,#3a3a46);font-size:.9rem}
 #lb .lb-cap{flex:1 1 220px;min-width:0;color:var(--fg,#f2f2f5);overflow-wrap:anywhere}
 #lb .lb-count{color:var(--muted,#a0a0ad);font-variant-numeric:tabular-nums;white-space:nowrap}
-#lb .lb-btn,#lb .lb-orig{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 12px;border:1px solid var(--line,#3a3a46);border-radius:10px;background:var(--bg,#101014);color:var(--fg,#f2f2f5);font:inherit;font-size:1rem;text-decoration:none;cursor:pointer}
+#lb .lb-btn,#lb .lb-orig{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 12px;border:1px solid var(--line,#3a3a46);border-radius:var(--r-card);background:var(--bg,#101014);color:var(--fg,#f2f2f5);font:inherit;font-size:1rem;text-decoration:none;cursor:pointer}
 #lb .lb-btn:hover,#lb .lb-orig:hover{border-color:var(--accent,#7aa2ff);color:var(--accent-ink,#a9c1ff)}
 #lb .lb-btn:focus-visible,#lb .lb-orig:focus-visible{outline:2px solid var(--accent,#7aa2ff);outline-offset:2px}
 #lb .lb-close{position:absolute;top:10px;right:10px;z-index:2;font-size:1.6rem;line-height:1;background:var(--panel,#1c1c24)}
@@ -88,7 +88,7 @@ a:has(>img.lb-able),a:has(>video.lb-able){cursor:zoom-in}
 #lb.vid .lb-nav{top:44px;transform:none}
 #lb.vid .lb-fit{display:none!important}
 #lb.single .lb-nav,#lb.single .lb-count{display:none}
-.lb-expand{position:fixed;z-index:2147482000;min-width:44px;min-height:44px;padding:0 12px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:rgba(8,8,12,.78);color:#fff;font:600 14px/1 system-ui,-apple-system,sans-serif;cursor:pointer}
+.lb-expand{position:fixed;z-index:2147482000;min-width:44px;min-height:44px;padding:0 12px;border:1px solid rgba(255,255,255,.35);border-radius:var(--r-card);background:rgba(8,8,12,.78);color:#fff;font:600 14px/1 system-ui,-apple-system,sans-serif;cursor:pointer}
 .lb-expand:hover,.lb-expand:focus-visible{border-color:#fff;outline:2px solid #7aa2ff;outline-offset:2px}
 .lb-expand[hidden]{display:none}
 @media (prefers-reduced-motion:no-preference){#lb:not([hidden]){animation:lbfade .15s ease-out}@keyframes lbfade{from{opacity:0}to{opacity:1}}}

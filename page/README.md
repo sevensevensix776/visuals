@@ -347,6 +347,8 @@ Tests: `go test ./...`.
 
 ## Day page and gallery
 
+A Needs line may end `Pick: …` or `(pick: …)`. The decision heading drops code spans with paths, bare paths and `(proof: …)` tails; the full line stays under it.
+
 `page today <record.md>` renders a day record (or set `PAGE_TODAY_RECORD`) into
 `served/today.html`, then rebuilds the gallery. `page index` rebuilds `served/index.html` alone: every page and ship
 folder, grouped by day, with a thumbnail (a folder png, or a Playwright screenshot cached in `served/.thumbs`, re-shot

@@ -118,7 +118,7 @@ document.querySelectorAll(".pu[data-t]").forEach(function(e){e.textContent="upda
 
 const pinCSS = `.pins{margin:18px 0 6px}.pins h2{margin:0 0 8px}
 .pin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
-.pin{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);text-decoration:none}
+.pin{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--panel);color:var(--fg);text-decoration:none}
 .pin:hover{border-color:var(--accent)}.pn{font-weight:600;font-size:.95rem}.pb{font-size:.8rem;color:var(--body);line-height:1.3}.pu{font-size:.72rem;color:var(--muted);margin-top:auto;padding-top:3px}
 details.ships{margin:6px 0 4px}details.ships>summary{cursor:pointer;font-size:.85rem;color:var(--muted);padding:6px 0;list-style:none}
 details.ships>summary::before{content:"\25B8  "}details.ships[open]>summary::before{content:"\25BE  "}

@@ -149,7 +149,7 @@ const deckPage = `<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Decide deck (preview)</title>
 <style>
-:root{__LIGHT__;--font:"Helvetica Neue",Helvetica,Arial,sans-serif}
+:root{__LIGHT__;--font:"Helvetica Neue",Helvetica,Arial,sans-serif;--r-card:0;--r-control:0}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){__DARK__}}
 :root[data-theme="dark"]{__DARK__}
 *{box-sizing:border-box}
@@ -162,25 +162,25 @@ body{background:var(--bg);color:var(--body);font:16px/1.5 var(--font);overflow-x
 .prog{font-size:.875rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .chips{display:flex;gap:6px;margin-top:6px;overflow-x:auto;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;font:500 .8125rem/1 var(--font);padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--body);cursor:pointer}
+.chip{flex:none;font:500 .8125rem/1 var(--font);padding:8px 12px;border-radius:var(--r-card);border:1px solid var(--line);background:transparent;color:var(--body);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--accent-fill,var(--accent));border-color:var(--accent-fill,var(--accent));color:#fff}
-.bar{height:3px;background:var(--line);margin-top:8px;border-radius:2px;overflow:hidden}
+.bar{height:3px;background:var(--line);margin-top:8px;border-radius:var(--r-control);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--accent);width:0}
 main{flex:1;min-height:0;display:flex;flex-direction:column;padding:14px 0 6px;overflow-y:auto;overscroll-behavior:contain}
 .meta{flex:none;font-size:.8125rem;color:var(--muted);margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap}
-.tag{background:var(--soft);color:var(--accent-ink);border-radius:6px;padding:1px 8px;font-weight:500}
+.tag{background:var(--soft);color:var(--accent-ink);border-radius:var(--r-card);padding:1px 8px;font-weight:500}
 h1{flex:none;font-size:1.375rem;line-height:1.25;font-weight:600;color:var(--fg);margin:0 0 14px;letter-spacing:-.01em;overflow-wrap:anywhere}
 .why{flex:0 1 auto;min-height:5em;overflow-y:auto;overscroll-behavior:contain;margin:0 0 14px;color:var(--body);white-space:pre-line;overflow-wrap:anywhere;font-size:.9375rem}
 .opts{flex:none;margin-top:auto;display:flex;flex-direction:column;gap:10px}
-.btn{font:500 1rem/1.25 var(--font);min-height:48px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer;text-align:left;display:flex;gap:10px;align-items:center;width:100%}
-.btn kbd{font:500 .75rem var(--font);color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.btn{font:500 1rem/1.25 var(--font);min-height:48px;padding:12px 16px;border-radius:var(--r-card);border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer;text-align:left;display:flex;gap:10px;align-items:center;width:100%}
+.btn kbd{font:500 .75rem var(--font);color:var(--muted);border:1px solid var(--line);border-radius:var(--r-control);padding:1px 6px}
 .btn.rec{min-height:60px;background:var(--accent-fill,var(--accent));border-color:var(--accent-fill,var(--accent));color:#fff;font-size:1.125rem;font-weight:600}
 .btn.rec kbd{color:#fff;border-color:rgba(255,255,255,.5)}
 .nav{display:flex;gap:10px;margin-top:6px}
 .nav .btn{justify-content:center;text-align:center;color:var(--muted)}
 .nav .btn:disabled{opacity:.4;cursor:default}
 .none{color:var(--muted);margin:0 0 10px}
-.toast{position:fixed;left:16px;right:16px;top:calc(8px + env(safe-area-inset-top));max-width:608px;margin:0 auto;background:var(--fg);color:var(--bg);padding:12px 16px;border-radius:12px;font-weight:500;text-align:center;opacity:0;transform:translateY(8px);transition:opacity .15s,transform .15s;pointer-events:none;z-index:5}
+.toast{position:fixed;left:16px;right:16px;top:calc(8px + env(safe-area-inset-top));max-width:608px;margin:0 auto;background:var(--fg);color:var(--bg);padding:12px 16px;border-radius:var(--r-card);font-weight:500;text-align:center;opacity:0;transform:translateY(8px);transition:opacity .15s,transform .15s;pointer-events:none;z-index:5}
 .toast.on{opacity:1;transform:none}
 .done{overflow-y:auto;min-height:0}
 .done h1{margin-top:12px}

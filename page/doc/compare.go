@@ -155,7 +155,7 @@ const compareCSS = `<style>.md .cmp{display:block}.md .cmp .ba{grid-template-col
 const compareFlipSwitch = `<div class="cmp-sw" role="group" aria-label="Show before or after"><button type="button" data-s="before" aria-pressed="false">Before</button><button type="button" data-s="after" aria-pressed="true">After</button></div>`
 
 const compareFlipCSS = `<style id="cmp-flip-style">.cmp-sw{display:none}
-@media (max-width:600px){.md .cmp.flipon .cmp-sw{display:flex;margin:0 0 8px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+@media (max-width:600px){.md .cmp.flipon .cmp-sw{display:flex;margin:0 0 8px;border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
 .md .cmp.flipon .cmp-sw button{flex:1;min-height:44px;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;cursor:pointer}
 .md .cmp.flipon .cmp-sw button+button{border-left:1px solid var(--line)}
 .md .cmp.flipon .cmp-sw button[aria-pressed=true]{background:var(--accent);color:var(--bg)}

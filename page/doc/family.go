@@ -31,7 +31,7 @@ var familyCSS = tokens.MustHouse().FamilyCSS() +
 	`a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px;text-decoration-thickness:1px}` +
 	`details[open]{border-color:var(--gold)}` +
 	`.md blockquote,.md .callout{border-left-color:var(--gold)}` +
-	`pre{background:` + famInk + `;color:#f4efdc;border-radius:6px}pre code{background:none;color:#f4efdc}` +
+	`pre{background:` + famInk + `;color:#f4efdc;border-radius:var(--r-card)}pre code{background:none;color:#f4efdc}` +
 	`.rcpt{border-top:1px solid var(--fg)}` +
 	`.rcpt .rl i{border-bottom-color:rgba(7,35,87,.35)}` +
 	`@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .rcpt .rl i{border-bottom-color:rgba(250,247,236,.35)}}` +

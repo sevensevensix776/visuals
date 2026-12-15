@@ -116,15 +116,16 @@
       "--ask-question": "21px", "--ask-question-tracking": "-.03em", "--ask-question-top": "2px", "--ask-rows-top": "12px",
       "--ask-label-col": "116px", "--ask-row-gap": "14px", "--ask-row-pad": "9px", "--ask-row-label": "13.5px",
       "--ask-list-indent": "18px", "--ask-list-gap": "4px", "--ask-value": "15px",
-      "--ask-next-bar": "3px", "--ask-next-pad": "12px", "--ask-next-radius": "4px",
-      "--ask-reply-top": "10px", "--ask-reply-gap": "8px", "--ask-button": "13px", "--ask-button-pad": "8px 14px", "--ask-button-radius": "4px",
+      "--ask-next-bar": "3px", "--ask-next-pad": "12px", "--ask-next-radius": "0",
+      "--ask-reply-top": "10px", "--ask-reply-gap": "8px", "--ask-button": "13px", "--ask-button-pad": "8px 14px", "--ask-button-radius": "0",
       "--ask-chip-top": "8px", "--ask-chip-pad": "6px 14px", "--ask-hint": "12px",
       "--ask-m-number-col": "30px", "--ask-m-col-gap": "10px", "--ask-m-number": "24px", "--ask-m-row-gap": "2px"
     },
     "ask_app": {
       "$comment": "Where the phone keeps a different value from the page: an explicit offset in px, added to the house.ask value. Layout.<name> = the page key + this. The phone stacks a row label over its value, so its gaps differ from the page grid. A page change still moves the app; the offset keeps today's look. Names are the Layout.saga* constants in tokens/derive.go.",
       "sagaRowPad": "-1px", "sagaRowGap": "-10px", "sagaQuestionTop": "2px", "sagaRowsTop": "-4px",
-      "sagaChipTop": "-6px", "sagaChipPadH": "-2px", "sagaButtonPadH": "2px"
+      "sagaChipTop": "-6px", "sagaChipPadH": "-2px", "sagaButtonPadH": "2px",
+      "sagaButtonRadius": "4px", "sagaNextRadius": "4px"
     },
     "family": {
       "light": {

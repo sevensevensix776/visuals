@@ -260,19 +260,19 @@ func (p problemsBlock) write(b *strings.Builder, st *mdState) {
 const problemsCSS = `<style>.pset{display:flex;flex-direction:column;gap:8px;min-width:0;line-height:1.4}
 .ps-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:2px solid var(--accent);padding-bottom:6px}
 .ps-title{font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--fg)}.ps-sub{font-size:13px;color:var(--muted)}
-.ps-grade{font-size:13px;font-weight:600;border:1px solid var(--fg);border-radius:4px;padding:2px 9px;white-space:nowrap}
+.ps-grade{font-size:13px;font-weight:600;border:1px solid var(--fg);border-radius:var(--r-control);padding:2px 9px;white-space:nowrap}
 .ps-who{font-weight:600}.ps-meta{display:flex;flex-wrap:wrap;gap:8px 30px;font-size:14px}
 .ps-meta span{display:inline-block;min-width:140px;border-bottom:1px solid var(--muted);padding-left:6px}
 .ps-tests{font-size:12px;border-bottom:1px solid var(--line);padding-bottom:4px}.ps-tests b{text-transform:uppercase;letter-spacing:.05em;font-size:11px}
-.pq{border:1.5px solid var(--line);border-radius:6px;padding:8px 12px;break-inside:avoid}.pq.guided{border-style:dashed;border-color:var(--fg)}
-.pq-n{font-size:15px}.pq-tag{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--fg);border-radius:3px;padding:1px 5px;margin-left:6px}
+.pq{border:1.5px solid var(--line);border-radius:var(--r-card);padding:8px 12px;break-inside:avoid}.pq.guided{border-style:dashed;border-color:var(--fg)}
+.pq-n{font-size:15px}.pq-tag{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--fg);border-radius:var(--r-control);padding:1px 5px;margin-left:6px}
 .pq-text{font-size:15px;margin:3px 0 6px}
 .pq-work{height:78px;border-top:1px dashed var(--muted)}.pq-work span{font-size:10px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
 .pq-steps{font-size:13px;color:var(--muted);border-top:1px dashed var(--muted);padding-top:4px}.pq-steps div{margin-bottom:5px}
 .pq-blank{display:inline-block;width:90px;margin:0 3px;border-bottom:1px solid var(--muted)}
 .pq-ans{font-size:13px;margin-top:5px}.pq-ans span{display:inline-block;width:150px;margin-left:6px;border-bottom:2px solid var(--fg)}
 .pq-fact{font-size:12px;margin-top:5px;padding:2px 8px;border-left:3px solid var(--accent)}
-.pk{border:1px solid var(--line);border-radius:6px;padding:5px 12px;break-inside:avoid;font-size:14px}.pk div{font-size:13px;color:var(--body)}
+.pk{border:1px solid var(--line);border-radius:var(--r-card);padding:5px 12px;break-inside:avoid;font-size:14px}.pk div{font-size:13px;color:var(--body)}
 .pk-watch{font-size:12.5px;padding:3px 10px;border-left:3px solid var(--accent);break-inside:avoid}
 @media print{.wrap:has(.pset.sheet)>.top{display:none}.md .pset~.pset.sheet{break-before:page}
 .pset{gap:4px;line-height:1.25}.ps-head{padding-bottom:3px}.ps-title{font-size:18px}.ps-meta{font-size:12.5px}.ps-tests{font-size:11px;padding-bottom:2px}

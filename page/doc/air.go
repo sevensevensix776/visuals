@@ -14,11 +14,11 @@ h2{font-size:1.5rem;line-height:1.2}
 h2 small{font-size:.85rem;line-height:1.4}
 section{gap:10px}
 .tiles{gap:var(--sp3)}
-.tile{padding:var(--sp4) var(--sp4) var(--sp3);border-radius:12px}
+.tile{padding:var(--sp4) var(--sp4) var(--sp3);border-radius:var(--r-card)}
 .tile b{font-size:1.9rem;margin-bottom:var(--sp1)}
 .tile span{font-size:.85rem;line-height:1.35;display:block}
 
-details{border-radius:12px}
+details{border-radius:var(--r-card)}
 summary:has(>.t){padding:var(--sp3) var(--sp4);gap:var(--sp3);min-height:56px}
 summary:has(>.t) .t{line-height:1.35}
 summary .t em{display:block;margin-top:2px;font-size:.88rem}
@@ -54,7 +54,7 @@ thead:not(:has(th:not(:empty))){display:none}
  h1{font-size:2rem}
  .lede{font-size:1.02rem}
  .xall{margin:-12px 0 0 auto !important}
- .ffold>summary{display:flex;justify-content:space-between;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-weight:600;color:var(--fg);min-height:0}
+ .ffold>summary{display:flex;justify-content:space-between;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r-card);font-weight:600;color:var(--fg);min-height:0}
  .ffold[open]>summary{margin-bottom:12px}
  .ffold{background:none;border:0}
  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp2)}

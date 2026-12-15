@@ -267,7 +267,7 @@ func writeSearchJSONLocked(served string, rows []*idxRow, now time.Time) (int, e
 	idx := buildSearchIndex(served, rows, now)
 	if doc.Next() {
 		idx.FT = now.In(pacific()).Format(ftTokenFmt)
-		if _, _, err := writeFullText(served, idx); err != nil {
+		if _, _, err := writeFullText(served, &idx); err != nil {
 			idx.FT = "" // no usable shards: the bar skips full text
 		}
 	}

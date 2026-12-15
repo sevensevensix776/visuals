@@ -26,7 +26,7 @@ func TestAskCSSFollowsHouseJSON(t *testing.T) {
 	for _, want := range []string{
 		".ask .q{font-size:21px;font-weight:600;letter-spacing:-.03em;line-height:1.2;margin-top:2px",
 		"grid-template-columns:116px 1fr;gap:14px;padding:9px 0",
-		"margin-left:-15px;border-radius:0 4px 4px 0",
+		"margin-left:-15px;border-radius:0 0 0 0", // Docket is square (Asif 2026-12-14 "let's be zero corners on docket")
 	} {
 		if !strings.Contains(css, want) {
 			t.Errorf("default ASK CSS lost %q", want)
@@ -41,7 +41,7 @@ func TestAskCSSMovesWithSource(t *testing.T) {
 	for _, c := range []struct{ old, new, was, now string }{
 		{`"--ask-question": "21px"`, `"--ask-question": "31px"`, ".ask .q{font-size:21px", ".ask .q{font-size:31px"},
 		{`"--ask-row-pad": "9px"`, `"--ask-row-pad": "19px"`, "padding:9px 0", "padding:19px 0"},
-		{`"--ask-next-radius": "4px"`, `"--ask-next-radius": "18px"`, "border-radius:0 4px 4px 0", "border-radius:0 18px 18px 0"},
+		{`"--ask-next-radius": "0"`, `"--ask-next-radius": "18px"`, "border-radius:0 0 0 0", "border-radius:0 18px 18px 0"},
 	} {
 		if strings.Count(string(orig), c.old) != 1 {
 			t.Fatalf("test setup: %q not found once in house.json", c.old)

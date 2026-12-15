@@ -12,7 +12,7 @@ const docketBarCSS = `
 .dbar{position:sticky;top:0;z-index:9990;display:flex;align-items:center;justify-content:space-between;gap:12px;height:32px;margin:-22px -16px 14px;padding:0 16px;font:13px/1 var(--font,system-ui,sans-serif);color:var(--muted,#777);border-bottom:1px solid var(--line,#ddd);background:var(--panel,var(--bg,#fff))}
 .md h2{scroll-margin-top:calc(40px + var(--dtabs,0px))}
 .dbar a{color:var(--muted,#777);text-decoration:none}.dbar .dsync{color:#b45309;font-size:12px;margin-left:8px}.top .eyebrow{min-width:0;overflow-wrap:anywhere}.cxl span{white-space:normal;overflow-wrap:normal}.cxl{overflow-x:hidden;overflow-x:clip}.cxl span:last-child{display:flex;justify-content:flex-end}.ask .v{min-width:0;overflow-wrap:anywhere}.xall{top:calc(var(--dtabs,0px) + 40px)}.dbar a:hover{color:var(--accent,#6b4eff)}
-.dbar button{font:inherit;color:var(--muted,#777);background:var(--soft,transparent);border:1px solid var(--line,#ddd);border-radius:6px;padding:4px 10px;cursor:pointer}
+.dbar button{font:inherit;color:var(--muted,#777);background:var(--soft,transparent);border:1px solid var(--line,#ddd);border-radius:var(--r-card);padding:4px 10px;cursor:pointer}
 .dbar button:hover{color:var(--fg,#111);border-color:var(--accent,#6b4eff)}
 .dbar .dsm{display:none}
 /* phone: a 44px tall hit area for the link and the buttons, drawn by an invisible ::after inside a 44px bar (an ::after reaching below the bar stole taps from the first line under it); Expand all does not float on phones: sticky, it covered a line of body text at every scroll position (2026-12-09) */
@@ -23,10 +23,10 @@ const docketBarCSS = `
 @media(max-width:640px){.dbar .dlg{display:none}.dbar .dsm{display:inline}}
 .dpal{position:fixed;inset:0;z-index:10000;display:none;align-items:flex-start;justify-content:center;background:rgba(0,0,0,.45);padding:12vh 8px 0;font-family:var(--font,system-ui,sans-serif)}
 .dpal.open{display:flex}
-.dpal .dbox{width:100%;max-width:640px;max-height:76vh;overflow:auto;background:var(--panel,#fff);color:var(--fg,#111);border:1px solid var(--line,#ddd);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.dpal .dbox{width:100%;max-width:640px;max-height:76vh;overflow:auto;background:var(--panel,#fff);color:var(--fg,#111);border:1px solid var(--line,#ddd);border-radius:var(--r-card);box-shadow:0 12px 40px rgba(0,0,0,.35)}
 .dpal input{box-sizing:border-box;width:100%;border:0;border-bottom:1px solid var(--line,#ddd);background:transparent;color:var(--fg,#111);font:16px var(--font,system-ui,sans-serif);padding:14px 16px;outline:0}
 .dpal ul{list-style:none;margin:0;padding:6px}
-.dpal li{display:flex;align-items:baseline;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer}
+.dpal li{display:flex;align-items:baseline;gap:10px;padding:8px 10px;border-radius:var(--r-card);cursor:pointer}
 .dpal li.sel{background:var(--soft,#eee)}
 .dpal .dpt{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dpal li.dpft{flex-wrap:wrap;row-gap:2px}.dpal .dps{flex-basis:100%;padding-left:18px;font-size:12px;color:var(--muted,#777);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dpal .dps mark{background:transparent;color:var(--fg,#111);font-weight:700}
@@ -35,7 +35,7 @@ const docketBarCSS = `
 .dpal .dpdot.off{background:transparent}
 .dpal .dstamp{padding:8px 16px 10px;font-size:12px;color:var(--muted,#777);border-top:1px solid var(--line,#ddd)}
 .dpal .dhead{font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:8px 10px 2px}
-.dpal li.dlater{position:relative;padding-right:46px}.dpal .dpx{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-width:32px;min-height:32px;border:0;border-radius:6px;background:transparent;color:var(--muted,#777);font:18px/1 var(--font,system-ui,sans-serif);cursor:pointer}
+.dpal li.dlater{position:relative;padding-right:46px}.dpal .dpx{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-width:32px;min-height:32px;border:0;border-radius:var(--r-card);background:transparent;color:var(--muted,#777);font:18px/1 var(--font,system-ui,sans-serif);cursor:pointer}
 .dpal .dpx:hover{color:var(--fg,#111);background:var(--soft,#eee)}
 .dpal .dnone{padding:14px 16px;color:var(--muted,#777);cursor:default}
 .dbar .dgrp{display:flex;gap:6px;align-items:center}
@@ -55,20 +55,20 @@ html.dread .md pre{max-width:100%;overflow-x:auto}
 @media print{html.dread .wrap,html.dread .wrap>.top,html.dread .md{max-width:none}html.dread .md p,html.dread .md li,html.dread .lede{font-size:inherit;line-height:inherit}}
 .dsec{position:fixed;inset:0;z-index:10000;display:none;background:rgba(0,0,0,.45);font-family:var(--font,system-ui,sans-serif)}
 .dsec.open{display:block}
-.dsec .dsbox{position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;max-height:70vh;overflow:auto;background:var(--panel,#fff);color:var(--fg,#111);border:1px solid var(--line,#ddd);border-radius:14px 14px 0 0;padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px rgba(0,0,0,.35)}
+.dsec .dsbox{position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;max-height:70vh;overflow:auto;background:var(--panel,#fff);color:var(--fg,#111);border:1px solid var(--line,#ddd);border-radius:var(--r-card) var(--r-card) 0 0;padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px rgba(0,0,0,.35)}
 .dsec .dshd{padding:10px 10px 4px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted,#777)}
-.dsec button.dsrow{display:flex;align-items:center;gap:10px;box-sizing:border-box;width:100%;min-height:44px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--fg,#111);font:15px/1.3 var(--font,system-ui,sans-serif);text-align:left;cursor:pointer}
+.dsec button.dsrow{display:flex;align-items:center;gap:10px;box-sizing:border-box;width:100%;min-height:44px;padding:8px 10px;border:0;border-radius:var(--r-card);background:transparent;color:var(--fg,#111);font:15px/1.3 var(--font,system-ui,sans-serif);text-align:left;cursor:pointer}
 .dsec button.dsrow:hover,.dsec button.dsrow:focus-visible{background:var(--soft,#eee);outline:0}
 .dsec button.dsrow.cur{font-weight:600;color:var(--accent-ink,var(--accent,#6b4eff));box-shadow:inset 3px 0 0 var(--accent,#6b4eff)}
 .dsec .dst{flex:1;min-width:0;overflow-wrap:anywhere}
 .dsec .dschg{width:8px;height:8px;border-radius:50%;background:var(--accent,#6b4eff);flex:none}
-@media(min-width:641px){.dsec{background:transparent}.dsec .dsbox{left:auto;right:16px;bottom:auto;top:44px;width:340px;max-height:70vh;border-radius:12px;padding-bottom:8px;box-shadow:0 12px 40px rgba(0,0,0,.35)}}
+@media(min-width:641px){.dsec{background:transparent}.dsec .dsbox{left:auto;right:16px;bottom:auto;top:44px;width:340px;max-height:70vh;border-radius:var(--r-card);padding-bottom:8px;box-shadow:0 12px 40px rgba(0,0,0,.35)}}
 @media print{.dsec{display:none !important}}
-.dcopy{position:absolute;top:6px;right:6px;font:12px var(--font,system-ui,sans-serif);padding:3px 8px;border-radius:6px;border:1px solid var(--line,#ddd);background:var(--panel,#fff);color:var(--muted,#777);cursor:pointer;opacity:0;transition:opacity .12s}
+.dcopy{position:absolute;top:6px;right:6px;font:12px var(--font,system-ui,sans-serif);padding:3px 8px;border-radius:var(--r-card);border:1px solid var(--line,#ddd);background:var(--panel,#fff);color:var(--muted,#777);cursor:pointer;opacity:0;transition:opacity .12s}
 pre:hover>.dcopy,pre:focus-within>.dcopy,.dcopy:focus{opacity:1}
 @media(hover:none){.dcopy{opacity:1}}
 code.dcc{cursor:copy}
-.dtoast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--fg,#111);color:var(--bg,#fff);font:13px var(--font,system-ui,sans-serif);padding:7px 14px;border-radius:8px;z-index:10001;opacity:0;pointer-events:none;transition:opacity .15s}
+.dtoast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--fg,#111);color:var(--bg,#fff);font:13px var(--font,system-ui,sans-serif);padding:7px 14px;border-radius:var(--r-card);z-index:10001;opacity:0;pointer-events:none;transition:opacity .15s}
 .dtoast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.dtoast{transition:none;animation:none}}
 @media print{.dbar,.dpal,.dcopy,.dtoast,.dprog{display:none !important}}

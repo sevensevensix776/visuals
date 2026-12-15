@@ -123,7 +123,7 @@ func startHereHTML(served string, loc *time.Location) string {
 const startCSS = `
 #nstart h3{font-size:.8rem;font-weight:600;color:var(--muted);margin:12px 0 4px}
 #nstart .nshint{margin:4px 0 0;font-size:.8rem;color:var(--muted)}
-#nstart .nsfind{display:block;width:100%;min-height:44px;background:none;border:1px solid var(--line);border-radius:4px;color:inherit;font:inherit;cursor:pointer;text-align:left;padding:0 12px}
+#nstart .nsfind{display:block;width:100%;min-height:44px;background:none;border:1px solid var(--line);border-radius:var(--r-control);color:inherit;font:inherit;cursor:pointer;text-align:left;padding:0 12px}
 #nstart .nsi{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:4px 2px;color:var(--fg);text-decoration:none;min-width:0}
 #nstart .nsi:hover .nst{color:var(--accent)}
 #nstart .nst{line-height:1.3;overflow-wrap:anywhere}

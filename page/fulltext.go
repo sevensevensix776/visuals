@@ -115,13 +115,15 @@ type ftShard struct {
 }
 
 // writeFullText rebuilds served/.ft/ for the pages of idx (ids are positions in idx.Pages). It returns the file count and total bytes.
-func writeFullText(served string, idx searchIndex) (files int, bytes int64, err error) {
+func writeFullText(served string, idx *searchIndex) (files int, bytes int64, err error) {
 	shards := map[string]map[string][]int32{}
 	pages := ftPages{}
+	cache := loadFtTextCache(served)
+	seen := map[string]bool{}
 	for id, p := range idx.Pages {
-		txt := ftPageText(served, p.U)
+		seen[p.U] = true
 		// the title counts too: a title word the excerpt cut is still a hit
-		for _, w := range ftWords(p.T + " " + txt) {
+		for _, w := range mergeWords(p.T, cache.words(served, p.U)) {
 			k := ftKey(w)
 			if shards[k] == nil {
 				shards[k] = map[string][]int32{}
@@ -136,13 +138,22 @@ func writeFullText(served string, idx searchIndex) (files int, bytes int64, err 
 	if err = os.MkdirAll(dir, 0o755); err != nil {
 		return
 	}
+	// Same words as the last build: keep its token and its shards, write nothing (speed hunt 2026-12-15).
+	sum := ftContentSum(shards, pages)
+	if cache.reuse(sum, dir) {
+		idx.FT = cache.Token
+		cache.save(seen)
+		return 0, 0, nil
+	}
+	cache.Sum, cache.Token = sum, idx.FT
+	cache.dirty = true
 	keep := map[string]bool{}
 	for k, w := range shards {
 		data, merr := json.Marshal(ftShard{B: idx.FT, W: w})
 		if merr != nil {
 			return files, bytes, merr
 		}
-		if err = writeAtomic(filepath.Join(dir, k+".json"), data); err != nil {
+		if err = writeIfChanged(filepath.Join(dir, k+".json"), data); err != nil {
 			return
 		}
 		keep[k+".json"] = true
@@ -152,6 +163,7 @@ func writeFullText(served string, idx searchIndex) (files int, bytes int64, err 
 	if err = writeFtPages(dir, pages); err != nil {
 		return
 	}
+	cache.save(seen)
 	keep[ftPagesFile] = true
 	if ents, rerr := os.ReadDir(dir); rerr == nil {
 		for _, e := range ents {
@@ -184,7 +196,7 @@ func writeFtPages(dir string, m ftPages) error {
 	if err != nil {
 		return err
 	}
-	return writeAtomic(filepath.Join(dir, ftPagesFile), data)
+	return writeIfChanged(filepath.Join(dir, ftPagesFile), data)
 }
 
 // updateFullText puts one page (its id in search.json) into the shards and takes the id out of every shard

@@ -128,7 +128,7 @@ func cmdPreview(args []string) error {
 	var b strings.Builder
 	b.WriteString(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Docket next</title><style>` + css + `
 .cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.cmp figure{margin:0}.cmp figcaption{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}
-.cmp iframe{width:390px;max-width:100%;height:760px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.cmp iframe{width:390px;max-width:100%;height:760px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--bg)}
 .cmprow{display:flex;flex-direction:column;gap:10px;padding-bottom:28px;border-bottom:1px solid var(--line)}
 .cmprow nav{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem}
 @media (max-width:640px){.cmp{grid-template-columns:1fr}}

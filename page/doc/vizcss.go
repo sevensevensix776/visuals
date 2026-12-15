@@ -15,11 +15,11 @@ const vizCSS = `
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--s1:#9085e9;--s2:#d95926;--s3:#199e70;--s4:#c98500}}
 :root[data-theme="dark"]{--s1:#9085e9;--s2:#d95926;--s3:#199e70;--s4:#c98500}
 .s1{--c:var(--s1)}.s2{--c:var(--s2)}.s3{--c:var(--s3)}.s4{--c:var(--s4)}
-.chart,.dt{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px 8px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.chart,.dt{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card);padding:10px 14px 8px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .ctitle{font-weight:600;color:var(--fg);font-size:.95rem}
 .clegend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;color:var(--body)}
 .clegend span{display:inline-flex;align-items:center;gap:6px}
-.clegend i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.clegend i{width:12px;height:12px;border-radius:var(--r-control);background:var(--c)}
 .cbody{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:220px auto;margin-top:6px;font-size:.72rem}
 .cy{position:relative;width:3.2em;font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .cy span{position:absolute;right:8px;transform:translateY(50%);line-height:1}
@@ -32,7 +32,7 @@ const vizCSS = `
 .cbg{flex:1;position:relative;display:flex;gap:2px;min-width:0;justify-content:center}
 .cbg::before,.cbg::after{content:"";flex:0 1 16%}
 .cb{flex:1;position:relative;max-width:44px}
-.cb i{position:absolute;left:0;right:0;background:var(--c);border-radius:4px 4px 0 0}
+.cb i{position:absolute;left:0;right:0;background:var(--c);border-radius:var(--r-control) var(--r-control) 0 0}
 .chits{position:absolute;inset:0;display:flex}
 .chit{flex:1;position:relative;outline:none;cursor:crosshair}
 .chit::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid var(--muted);opacity:0}
@@ -43,13 +43,13 @@ const vizCSS = `
 .chit:hover .cdot,.chit:focus-visible .cdot,.chit[aria-describedby] .cdot,.chit.last .cdot{opacity:1}
 .cend{position:relative;min-width:0;width:var(--endw,6em);font-size:.75rem;color:var(--body);padding-left:8px}
 .cend span{position:absolute;left:8px;transform:translateY(50%);white-space:nowrap;line-height:1;display:flex;align-items:center;gap:4px}
-.cend span::before{content:"";width:8px;height:2px;background:var(--c);border-radius:1px}
+.cend span::before{content:"";width:8px;height:2px;background:var(--c);border-radius:var(--r-control)}
 .cxl{display:flex;color:var(--muted)}
 .cxl span{flex:1;min-width:0;text-align:center;white-space:normal;overflow-wrap:normal;padding-top:4px}.cxl{overflow-x:hidden;overflow-x:clip}
 .ctt{display:flex;flex-direction:column;gap:2px;min-width:140px}
 .ctt b{color:var(--fg)}
 .ctr{display:flex;align-items:center;gap:6px}
-.ctr i{width:10px;height:10px;border-radius:2px;background:var(--c)}
+.ctr i{width:10px;height:10px;border-radius:var(--r-control);background:var(--c)}
 .ctr em{font-style:normal;margin-left:auto;padding-left:12px;color:var(--fg);font-variant-numeric:tabular-nums;font-weight:600}
 .ctab summary{display:inline-block;cursor:pointer;font-size:.8rem;color:var(--muted);padding:0;list-style:none}
 .ctab summary::-webkit-details-marker{display:none}
@@ -60,7 +60,7 @@ const vizCSS = `
 .asof{font-size:.75rem;color:var(--muted)}
 .dataerr{font-size:.9rem;color:var(--fg);border-left:3px solid var(--bad);padding:6px 10px}
 .dataempty{font-size:.9rem;color:var(--muted);padding:6px 0}
-.dtf{font:inherit;font-size:.9rem;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);max-width:280px;width:100%}
+.dtf{font:inherit;font-size:.9rem;padding:7px 10px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--bg);color:var(--fg);max-width:280px;width:100%}
 .dtw{max-height:none}
 .dt table{font-size:.9rem}
 .dt th{padding:0;position:sticky;top:0;background:var(--panel)}
@@ -87,7 +87,7 @@ const queryCSS = `
 .so{--c:var(--muted)}
 .ctitle{display:flex;align-items:baseline;gap:8px}
 .ctitle>span{flex:1;min-width:0}
-.clink{flex:none;color:var(--muted);text-decoration:none;font-weight:500;padding:0 4px;border-radius:4px;opacity:.55}
+.clink{flex:none;color:var(--muted);text-decoration:none;font-weight:500;padding:0 4px;border-radius:var(--r-control);opacity:.55}
 .clink:hover,.clink:focus-visible{opacity:1;color:var(--fg)}
 .clink[data-copied]::after{content:" copied";font-size:.75rem}
 .chart:target,.dt:target{outline:2px solid var(--s1);outline-offset:2px}

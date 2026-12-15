@@ -59,9 +59,9 @@ func chipWordsLine() string {
 	return strings.Join(w, ", ")
 }
 
-const chipCSS = `<style>.md .chip-s{display:inline-block;font-size:.78rem;font-weight:600;line-height:1.3;padding:2px 10px;border-radius:999px;white-space:nowrap;background:color-mix(in srgb,var(--c) 15%,transparent);color:color-mix(in srgb,var(--c) 78%,var(--body))}
+const chipCSS = `<style>.md .chip-s{display:inline-block;font-size:.78rem;font-weight:600;line-height:1.3;padding:2px 10px;border-radius:var(--r-card);white-space:nowrap;background:color-mix(in srgb,var(--c) 15%,transparent);color:color-mix(in srgb,var(--c) 78%,var(--body))}
 .md .chip-s.ok{--c:#16a34a}.md .chip-s.warn{--c:#d97706}.md .chip-s.idle{--c:#6b7280}.md .chip-s.bad{--c:#dc2626}
-.md .own{display:inline-flex;align-items:center;justify-content:center;min-width:1.9rem;height:1.9rem;border-radius:999px;background:var(--soft);color:var(--accent-ink);font-size:.75rem;font-weight:700}</style>`
+.md .own{display:inline-flex;align-items:center;justify-content:center;min-width:1.9rem;height:1.9rem;border-radius:var(--r-card);background:var(--soft);color:var(--accent-ink);font-size:.75rem;font-weight:700}</style>`
 
 // initials: "Alex Doe" -> "AD", "AA" -> "AA", "manager" -> "M".
 func initials(s string) string {

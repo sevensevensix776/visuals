@@ -188,7 +188,7 @@ func mdAlert(q []string, st *mdState) (block, bool) {
 }
 
 // mdExtCSS is the only CSS `page md` adds to the shared stylesheet (callouts and the live note).
-const mdExtTemplate = `.md .callout{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+const mdExtTemplate = `.md .callout{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 var(--r-card) var(--r-card) 0;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
 .md .callout>p,.md .callout>ul{margin:0}
 .callout .co-h{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)}
 .callout.risk{border-left-color:var(--bad)}.callout.risk .co-h{color:var(--bad)}
@@ -212,7 +212,7 @@ const mdExtTemplate = `.md .callout{background:var(--panel);border:1px solid var
 .ask .rbtn:hover{border-color:var(--accent)}
 .ask .rbtn.yes{background:var(--accent-fill,var(--accent));border-color:var(--accent-fill,var(--accent));color:#fff}
 .ask .rbtn.done{opacity:.7}
-.ask .chip{margin-top:$(--ask-chip-top);font-weight:600;font-size:$(--ask-button);line-height:1.3;font-family:inherit;background:var(--accent-fill,var(--accent));border-color:var(--accent-fill,var(--accent));color:#fff;border-radius:999px;padding:$(--ask-chip-pad)}
+.ask .chip{margin-top:$(--ask-chip-top);font-weight:600;font-size:$(--ask-button);line-height:1.3;font-family:inherit;background:var(--accent-fill,var(--accent));border-color:var(--accent-fill,var(--accent));color:#fff;border-radius:var(--r-card);padding:$(--ask-chip-pad)}
 .ask .chip:hover{opacity:.9}
 .ask .rhint{font-size:$(--ask-hint);color:var(--muted)}
 @media(max-width:560px){.ask{grid-template-columns:$(--ask-m-number-col) 1fr;column-gap:$(--ask-m-col-gap)}.ask .n{font-size:$(--ask-m-number)}.ask .r{grid-template-columns:1fr;gap:$(--ask-m-row-gap)}}

@@ -123,3 +123,14 @@ func TestIndexUsesSharedStylesheet(t *testing.T) {
 		t.Error("index.html still has its own inline CSS or lost the card class")
 	}
 }
+
+// 2026-12-14: a Needs line with an install command in its heading made docket-today exit 1 every hour.
+func TestTodayHeadingDropsPathsAndReadsBracketPick(t *testing.T) {
+	q, pick := splitPick("Backup stopped: run on forge `sudo ~/forge-kit/proddump/install-proddump.sh` (pick: yes, today).")
+	if got := headingText(q); got != "Backup stopped: run on forge" || pick != "yes, today" {
+		t.Fatalf("heading %q pick %q", got, pick)
+	}
+	if got := headingText("Read /Users/alex/x.md (proof: cortana doctor)."); got != "Read" {
+		t.Fatalf("got %q", got)
+	}
+}
